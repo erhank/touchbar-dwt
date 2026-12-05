@@ -1,0 +1,17 @@
+[Unit]
+Description=Disable Touch Bar while typing on internal keyboard
+After=tiny-dfr.service
+
+[Service]
+ExecStart=/usr/local/bin/touchbar-dwt --timeout-ms 1000
+Restart=always
+RestartSec=2
+
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+PrivateNetwork=true
+
+[Install]
+WantedBy=multi-user.target
